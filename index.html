@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vishu Bhai!</title>
+<style>
+:root{--pink:#ff7da8;--rose:#ff477e;--cream:#fff8f3;--ink:#49313d;--lav:#eee8ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f5,#f4efff 55%,#fff8e9);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.page{display:none;min-height:100vh;padding:28px 18px 45px;align-items:center;justify-content:center}
+.page.active{display:flex}
+.card{width:min(850px,100%);background:#ffffffdc;border:1px solid #ffffff;border-radius:28px;padding:clamp(24px,5vw,54px);box-shadow:0 18px 60px #9c66821c;text-align:center;position:relative;overflow:hidden}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#b66a89;font-weight:bold}
+h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:1.03;margin:18px 0;color:#e84f86}
+h2{font-size:clamp(2rem,5vw,3.1rem);margin:12px 0 20px;color:#df5688}
+p{font-size:1.08rem;line-height:1.8}
+.sub{color:#856b7b}
+.big-emoji{font-size:clamp(3rem,10vw,6rem);margin:8px}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#ff78a5,#e9588c);color:white;font-weight:bold;box-shadow:0 8px 20px #e9588c33;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#fff;color:#b34f7b;border:1px solid #f2bfd1;box-shadow:none}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.dots{display:flex;gap:7px;justify-content:center;margin-bottom:24px}
+.dots span{width:8px;height:8px;border-radius:50%;background:#f4c4d5}
+.dots span.on{background:#e9588c;width:24px;border-radius:8px}
+.wish{text-align:left;background:#fff7fa;border-radius:20px;padding:24px;border:1px dashed #f1a9c2}
+.wish p{margin:0 0 14px}
+.signature{font-weight:bold;color:#df5688;text-align:right}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.photo-slot{background:#fff7fa;border:2px dashed #edb1c7;border-radius:18px;padding:12px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.photo-slot img{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none}
+.photo-slot input{max-width:100%;font-size:12px}
+.photo-slot small{color:#967486}
+.question{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.answer-area{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;min-height:85px;position:relative}
+#noBtn{background:#eee;color:#555;box-shadow:none;position:relative}
+.joke{background:#fff7fa;border-radius:18px;padding:18px;margin:12px 0;text-align:left}
+.joke b{color:#d94d83}
+.footer{font-size:12px;color:#a88b9a;margin-top:26px}
+.confetti{font-size:1.6rem;letter-spacing:8px}
+
+/* Opening celebration animation */
+#birthdayIntro{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;overflow:hidden;
+  background:linear-gradient(135deg,#ffe3ed,#eee5ff 55%,#fff1d9);
+  animation:introFadeOut .8s ease 4.2s forwards;
+}
+#birthdayIntro h1{font-size:clamp(2.4rem,8vw,5rem);margin:12px;color:#e84f86;animation:popIn .8s cubic-bezier(.2,1.6,.4,1) both}
+#birthdayIntro .intro-sub{font-size:1.1rem;color:#8b6278;animation:popIn 1s .3s both}
+#birthdayIntro .popper{font-size:clamp(4rem,13vw,7rem);animation:popIn .7s .1s both, popperShake .55s 1s 3}
+.floating-balloon{position:absolute;bottom:-160px;font-size:clamp(2.8rem,7vw,5rem);animation:floatUp 4.5s ease-in infinite;opacity:.9}
+.floating-balloon:nth-of-type(1){left:8%;animation-delay:0s}
+.floating-balloon:nth-of-type(2){left:25%;animation-delay:.7s}
+.floating-balloon:nth-of-type(3){right:23%;animation-delay:.3s}
+.floating-balloon:nth-of-type(4){right:7%;animation-delay:1s}
+.floating-balloon:nth-of-type(5){left:48%;animation-delay:1.4s}
+.sparkle{position:absolute;font-size:1.8rem;animation:sparklePop 1.2s ease-out infinite}
+.sparkle.s1{top:18%;left:20%}.sparkle.s2{top:24%;right:18%;animation-delay:.4s}
+.sparkle.s3{bottom:23%;left:17%;animation-delay:.7s}.sparkle.s4{bottom:20%;right:18%;animation-delay:.2s}
+@keyframes floatUp{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translateY(-125vh) rotate(12deg);opacity:0}}
+@keyframes popIn{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes popperShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}
+@keyframes sparklePop{0%,100%{transform:scale(.6) rotate(0);opacity:.45}50%{transform:scale(1.4) rotate(25deg);opacity:1}}
+@keyframes introFadeOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+@media(max-width:520px){.card{border-radius:22px;padding:25px 18px}.wish{padding:18px}.answer-area{gap:12px}}
+</style>
+</head>
+<body>
+
+<div id="birthdayIntro" aria-label="Birthday celebration opening animation">
+  <div class="floating-balloon">🎈</div>
+  <div class="floating-balloon">🎈</div>
+  <div class="floating-balloon">🎈</div>
+  <div class="floating-balloon">🎈</div>
+  <div class="floating-balloon">🎈</div>
+  <div class="sparkle s1">✨</div><div class="sparkle s2">🎊</div>
+  <div class="sparkle s3">✨</div><div class="sparkle s4">🎉</div>
+  <div class="popper">🎉</div>
+  <h1>Surprise, Vishu Bhai!</h1>
+  <div class="intro-sub">A little celebration just for you... 💗</div>
+</div>
+
+
+<!-- PAGE 1: COVER -->
+<section class="page active" id="page1">
+  <main class="card">
+    <div class="confetti">🎈 ✨ 🎂 ✨ 🎈</div>
+    <div class="eyebrow">A very special day for a very special person</div>
+    <h1>Happy Birthdayy<br>Vishu Bhai!</h1>
+    <div class="big-emoji">🥳🎁💗</div>
+    <p class="sub">Your personal birthday surprise is waiting...</p>
+    <div class="nav"><button class="btn" onclick="go(2)">Open your surprise →</button></div>
+    <div class="footer">Made with love, by your sister ♡</div>
+  </main>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+  <main class="card">
+    <div class="dots"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+    <div class="eyebrow">A little letter from your sister</div>
+    <h2>To my favourite headache ❤️</h2>
+    <div class="wish">
+      <p>Happy Birthday to the best big brother! 💗</p>
+      <p> I don't say it every day, but I am genuinely lucky to have you as my brother. Thank you for being my partner in crime, my personal entertainer, my biggest support and sometimes my biggest headache too!</p>
+      <p>May your life always be full of happiness, success, good health and all the things you dream of. I hope you achieve everything you work for and always keep that smile on your face.</p>
+      <p>No matter how much we fight, tease each other or annoy each other, you will always be one of the most special people in my life. I may not express it all the time, but I love you loads. Stay blessed and keep shining, bade bhai! 🫶</p>
+      <p class="signature">Lots of love,<br>Your annoying little sister Piya 💕</p>
+    </div>
+    <div class="nav"><button class="btn secondary" onclick="go(1)">← Back</button><button class="btn" onclick="go(3)">Next: Our memories →</button></div>
+  </main>
+</section>
+
+<!-- PAGE 3: PHOTO GALLERY -->
+<section class="page" id="page3">
+  <main class="card">
+    <div class="dots"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+    <div class="eyebrow">Our favourite memories</div>
+    <h2>Little moments, big memories 📸</h2>
+    <p class="sub"></p>
+    <div class="photo-grid">
+      <!-- Replace these image paths with your own photo paths or image URLs -->
+      <div class="photo-slot"><img src="p1.jpeg" alt="Memory 1" style="display:block"><b>Turturee </b></div>
+      <div class="photo-slot"><img src="p2.jpeg" alt="Memory 2" style="display:block"><b>wo dekhoo </b></div>
+      <div class="photo-slot"><img src="p3.jpeg" alt="Memory 3" style="display:block"><b>Hum dono bhai bhen </b></div>
+      <div class="photo-slot"><img src="p4.jpeg" alt="Memory 4" style="display:block"><b>AJ ke bad kabhi ladai nhi krege</b></div>
+      <div class="photo-slot"><img src="p5.jpeg" alt="Memory 5" style="display:block"><b>Khalo kabhi kbar milta hai </b></div>
+      <div class="photo-slot"><img src="p6.jpeg" alt="Memory 6" style="display:block"><b>kyaa hai beh </b></div>
+    </div>
+    <div class="nav"><button class="btn secondary" onclick="go(2)">← Back</button><button class="btn" onclick="go(4)">One important question →</button></div>
+  </main>
+</section>
+
+<!-- PAGE 4: THE YES/NO QUESTION -->
+<section class="page" id="page4">
+  <main class="card">
+    <div class="dots"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+    <div class="eyebrow">Please answer honestly 😌</div>
+    <h2>Will you promise to stop fighting with me?</h2>
+    <div class="question">
+      <div class="big-emoji">🥺👉👈</div>
+      <p class="sub">And also keep treating your little sister like a queen?</p>
+    </div>
+    <div class="answer-area" id="answerArea">
+      <button class="btn" onclick="sayYes()">YES, obviously! 💗</button>
+      <button class="btn" id="noBtn" onmouseenter="runAway()" onclick="runAway()">NO 🙄</button>
+    </div>
+    <p id="yesMessage" style="display:none;color:#d94d83;font-weight:bold">I knew it! Screenshot this promise. No take-backs! 😂💕</p>
+    <div class="nav"><button class="btn secondary" onclick="go(3)">← Back</button><button class="btn" onclick="go(5)">Next →</button></div>
+  </main>
+</section>
+
+<!-- PAGE 5: SIBLING ROAST + END -->
+<section class="page" id="page5">
+  <main class="card">
+    <div class="dots"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+    <div class="eyebrow">A few facts about being my brother</div>
+    <h2>Official sibling report 😂</h2>
+    <div class="joke"><b>1. Your superpower:</b> Annoying me in under 3 seconds.</div>
+    <div class="joke"><b>2. Your daily routine:</b> Eat, sleep, irritate your sister, repeat.</div>
+    <div class="joke"><b>3. Your biggest achievement:</b> Having a sister as amazing as me. You're welcome. 😎</div>
+    <div class="joke"><b>4. Our relationship:</b> 50% fighting, 50% love, 100% madness.</div>
+    <div class="big-emoji">🎂💝🎉</div>
+    <h2 style="font-size:2rem">Happy Birthday once again, Vishu Bhai!</h2>
+    <p>Keep smiling, keep growing and never forget that your little sister is always cheering for you.</p>
+    <div class="nav"><button class="btn secondary" onclick="go(4)">← Back</button><button class="btn" onclick="go(1)">Replay from start ↻</button></div>
+    <div class="footer">End of surprise. Unlimited sibling fights continue as usual. ♡</div>
+  </main>
+</section>
+
+<script>
+const totalPages = 5;
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const intro=document.getElementById('birthdayIntro');
+    if(intro) intro.remove();
+  },5100);
+});
+
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// The NO button dodges the pointer. YES is the easy option!
+function runAway(){
+  const btn=document.getElementById('noBtn');
+  const area=document.getElementById('answerArea');
+  const areaRect=area.getBoundingClientRect();
+  const btnRect=btn.getBoundingClientRect();
+  const maxX=Math.max(0,areaRect.width-btnRect.width);
+  const maxY=70;
+  btn.style.position='absolute';
+  btn.style.left=Math.random()*maxX+'px';
+  btn.style.top=(Math.random()*maxY-25)+'px';
+}
+function sayYes(){
+  document.getElementById('yesMessage').style.display='block';
+  document.getElementById('noBtn').style.display='none';
+}
+</script>
+</body>
+</html>
